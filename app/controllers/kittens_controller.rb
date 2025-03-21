@@ -1,7 +1,21 @@
 class KittensController < ApplicationController
-  def index = (@kittens = Kitten.all)
+  def index
+    @kittens = Kitten.all
 
-  def show = (@kitten = Kitten.find(params[:id]))
+    respond_to do |format|
+      format.html
+      format.json { render json: @kittens }
+    end
+  end
+
+  def show
+    @kitten = Kitten.find(params[:id])
+
+    respond_to do |format|
+      format.html
+      format.json { render json: @kitten }
+    end
+  end
 
   def new = (@kitten = Kitten.new)
 
