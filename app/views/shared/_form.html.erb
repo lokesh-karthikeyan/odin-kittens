@@ -1,0 +1,40 @@
+<%= form_with model: kitten do |form| %>
+  <% if kitten.errors.any? %>
+    <h3>
+      <%= kitten.errors.count %>
+      errors prohibited this form from being saved:
+    </h3>
+    <ol>
+      <% kitten.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ol>
+  <% end %>
+  <div class="form-group">
+    <ul>
+      <li class="form-controls">
+        <%= form.label :name %>
+        <%= form.text_field :name, placeholder: "Happy" %>
+      </li>
+      <li class="form-controls">
+        <%= form.label :age %>
+        <%= form.number_field :age, min: 0.5, max: 25, step: 0.5, placeholder: "3" %>
+      </li>
+      <li class="form-controls">
+        <%= form.label :cuteness %>
+        <%= form.range_field :cuteness, min: 1, max: 10, step: 0.5 %>
+      </li>
+      <li class="form-controls">
+        <%= form.label :softness %>
+        <%= form.range_field :softness, min: 1, max: 10, step: 0.5 %>
+      </li>
+    </ul>
+  </div>
+  <div class="form-action">
+    <% if kitten.new_record? %>
+      <%= form.submit "Create Kitten", class: "btn btn-create" %>
+    <% else %>
+      <%= form.submit "Update Kitten", class: "btn btn-update" %>
+    <% end %>
+  </div>
+<% end %>
