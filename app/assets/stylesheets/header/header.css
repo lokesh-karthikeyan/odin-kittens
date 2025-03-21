@@ -1,0 +1,16 @@
+.site-header {
+  background-color: var(--black-color);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 1.5rem;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  & a {
+    color: var(--white-color);
+    text-decoration: none;
+  }
+  & .btn-new {
+    background-color: var(--blue-color);
+    color: var(--white-color);
+  }
+}
