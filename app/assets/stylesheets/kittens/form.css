@@ -1,0 +1,38 @@
+.kitten-form {
+  max-width: 800px;
+  margin: 4rem auto;
+  background-color: var(--light-orange-color);
+  padding: 2rem;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  box-shadow:
+    rgba(14, 30, 37, 0.12) 0px 2px 4px 0px,
+    rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+  > form {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    > .form-group {
+      > ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        > .form-controls {
+          display: flex;
+          align-items: center;
+          > label {
+            flex-basis: 150px;
+          }
+          > input {
+            width: 100%;
+            padding: 0.5rem 1rem;
+          }
+        }
+      }
+    }
+  }
+  > .del-btn {
+    margin-top: 2rem;
+  }
+}
