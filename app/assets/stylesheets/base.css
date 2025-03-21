@@ -1,0 +1,74 @@
+@import "normalize/normalize.css";
+
+@font-face {
+  font-family: "Hey-Comic";
+  src:
+    url("HeyComic.woff2") format("woff2"),
+    url("HeyComic.woff") format("woff");
+}
+
+:root {
+  --system-ui:
+    system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --card-bg: hsla(0 0% 80% / 0.9);
+  --black-color: hsl(0 0% 0%);
+  --white-color: hsl(360 100% 100%);
+  --blue-color: hsl(221 97% 57%);
+  --green-color: hsl(152 97% 57%);
+  --red-color: hsl(0 97% 69%);
+  --yellow-color: hsl(50 97% 57%);
+  --purple-color: hsl(270 97% 57%);
+  --light-orange-color: hsl(33 28% 73%);
+}
+
+body {
+  font-family: "Hey-Comic", var(--system-ui);
+}
+
+.btn {
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+  padding: 1.2rem 3rem;
+  border-radius: 5px;
+  border: none;
+}
+
+.btn:hover {
+  transform: scale(1.02);
+  transition: all 0.4s ease-in-out;
+}
+
+.btn.btn-view {
+  background-color: var(--purple-color);
+  color: var(--white-color);
+}
+
+.btn.btn-create,
+.btn.btn-update {
+  background-color: var(--green-color);
+}
+
+.btn.btn-edit {
+  background-color: var(--yellow-color);
+}
+
+.btn.btn-delete {
+  background-color: var(--red-color);
+}
+
+.btn.btn-new {
+  background-color: var(--blue-color);
+  color: var(--white-color);
+}
+
+.flash.notice {
+  padding: 0.5rem;
+  background-color: var(--green-color);
+}
+
+.flash.alert {
+  padding: 0.5rem;
+  background-color: var(--red-color);
+}
