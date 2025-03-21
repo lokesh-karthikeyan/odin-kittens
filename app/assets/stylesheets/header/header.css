@@ -9,8 +9,4 @@
     color: var(--white-color);
     text-decoration: none;
   }
-  & .btn-new {
-    background-color: var(--blue-color);
-    color: var(--white-color);
-  }
 }
