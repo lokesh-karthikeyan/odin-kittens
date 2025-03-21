@@ -1,0 +1,31 @@
+<div class="card-container">
+  <% @kittens.each do |kitten| %>
+    <div class="card">
+      <div>
+        <h3><%= kitten.name %></h3>
+      </div>
+      <div>
+        <p><strong>Age &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</strong><%= kitten.age %></p>
+      </div>
+      <div>
+        <%= button_to "Edit details",
+        edit_kitten_path(kitten),
+        method: :get,
+        class: "btn btn-edit" %>
+        <%= button_to "View Kitten",
+        kitten_path(kitten),
+        method: :get,
+        class: "btn btn-view" %>
+      </div>
+      <div>
+        <%= button_to "Delete Kitten",
+        kitten_path(kitten),
+        method: :delete,
+        data: {
+          turbo_confirm: "Are you sure?",
+        },
+        class: "btn btn-delete" %>
+      </div>
+    </div>
+  <% end %>
+</div>

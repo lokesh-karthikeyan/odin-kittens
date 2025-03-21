@@ -1,0 +1,32 @@
+<div class="created-kitten">
+  <table>
+    <thead>
+      <tr>
+        <th colspan="2"><%= @kitten.name %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>Age</th>
+        <td><%= @kitten.age %></td>
+      </tr>
+      <tr>
+        <th>Cuteness</th>
+        <td><%= @kitten.cuteness %></td>
+      </tr>
+      <tr>
+        <th>Softness</th>
+        <td><%= @kitten.softness %></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="btn-container">
+    <%= button_to "Delete Kitten",
+    kitten_path(@kitten),
+    method: :delete,
+    data: {
+      turbo_confirm: "Are you sure?",
+    },
+    class: "btn btn-delete" %>
+  </div>
+</div>
