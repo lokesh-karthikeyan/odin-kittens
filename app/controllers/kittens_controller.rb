@@ -13,7 +13,8 @@ class KittensController < ApplicationController
     if @kitten.save
       redirect_to @kitten, notice: "Kitten was successfully created!"
     else
-      render :new, status: :unprocessable_identity
+      render :new, status: :unprocessable_entity
+      flash.now[:alert] = "Unable to create your Kitten. Try again!"
     end
   end
 
@@ -23,7 +24,8 @@ class KittensController < ApplicationController
     if @kitten.update(kitten_params)
       redirect_to @kitten, notice: "Kitten was successfully updated!"
     else
-      render :new, status: :unprocessable_identity
+      render :new, status: :unprocessable_entity
+      flash.now[:alert] = "Unable to update your Kitten. Try again!"
     end
   end
 
@@ -36,5 +38,5 @@ class KittensController < ApplicationController
 
   private
 
-  def kitten_params = params.expect(kittens: [ :name, :age, :cuteness, :softness ])
+  def kitten_params = params.expect(kitten: [ :name, :age, :cuteness, :softness ])
 end
