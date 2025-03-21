@@ -1,0 +1,12 @@
+<div class="kitten-form">
+  <%= render partial: "shared/form", locals: { kitten: @kitten } %>
+  <div class="del-btn">
+    <%= button_to "Delete Kitten",
+    kitten_path(@kitten),
+    method: :delete,
+    data: {
+      turbo_confirm: "Are you sure?",
+    },
+    class: "btn btn-delete" %>
+  </div>
+</div>
